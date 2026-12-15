@@ -72,14 +72,16 @@ func trimmed(_ image: NSImage) -> NSImage {
 let visible = trimmed(logo)
 
 // ---- .pkg Installer background (600x400, transparent).
-// Installer draws this image in the window's bottom-left, slightly inset
-// (measured on macOS 26: the image's origin sits ~3 pt left of the window
-// edge and ~8 pt above the window's bottom). The visible logo gets EQUAL gaps
-// to the window's left and bottom edges and stays clear of the content pane
-// (which starts ~179 pt from the window's left edge).
+// Installer draws this image in the window's bottom-left corner. Measured
+// from a screenshot of the window on macOS 26: the image's left edge sits on
+// the window's left edge, and its bottom ~1 pt below the window's bottom.
+// The visible logo gets EQUAL gaps to the window's left and bottom edges and
+// stays clear of the content pane (which starts ~179 pt from the left edge).
+// If a later macOS moves it, screenshot the Installer window, measure both
+// gaps and adjust insetX / insetY.
 let installerLogo: CGFloat = 128      // visible logo box, points
-let installerGap: CGFloat = 30        // window edge -> logo, left and bottom
-let insetX: CGFloat = -3, insetY: CGFloat = 8
+let installerGap: CGFloat = 21        // window edge -> logo, left and bottom
+let insetX: CGFloat = 0, insetY: CGFloat = -1
 render(width: 600, height: 400, to: packaging.appendingPathComponent("installer/background.png")) { _ in
     let f = fit(visible, in: NSRect(x: 0, y: 0, width: installerLogo, height: installerLogo))
     // centered within the square box, so wide and tall logos sit evenly too

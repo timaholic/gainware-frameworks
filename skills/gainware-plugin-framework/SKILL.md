@@ -31,6 +31,16 @@ No Sparkle here: plugins live inside other apps' processes and in root-owned
 folders, so users run the new installer instead (the plugin can tell them one
 exists).
 
+## This is a starting point: check it against today's tools
+
+These steps and templates were written and tested in December 2026. The tools
+they rely on (JUCE, the plugin SDKs and validators, Apple's signing and notarization tools, Polar's API, PACE) change over time. At Step 1, and whenever something fails
+in a way the troubleshooting guide doesn't cover, check the part you're using
+against its current official documentation (see
+[references/staying-current.md](references/staying-current.md)). Where they
+disagree, follow the current docs, adapt the copied template and tell the
+developer what changed. The safety rules below still apply.
+
 ## How to run this skill
 
 Work in order. Do only the parts the developer wants. Read the project before
@@ -48,6 +58,10 @@ Follow [references/scratch.md](references/scratch.md):
 - Then `setup-scratch.sh --app "<Product Name>"`.
 
 ### Step 1: Survey (read-only, no questions yet)
+
+Also check what has changed since this framework was written: the current
+versions of the tools this project will use, per
+[staying-current.md](references/staying-current.md).
 
 | What | How |
 |---|---|
