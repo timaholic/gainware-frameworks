@@ -1,0 +1,24 @@
+<!-- Xcode projects: add these keys to the app target's Info.plist
+     (or Target > Info > Custom macOS Application Target Properties).
+     Fill in real values. SUFeedURL and SUPublicEDKey are PERMANENT once shipped. -->
+<key>SUFeedURL</key>
+<string>https://OWNER.github.io/MYAPP-releases/appcast.xml</string>
+<key>SUPublicEDKey</key>
+<string>PASTE_THE_PUBLIC_KEY_FROM_generate_keys</string>
+<key>SUEnableAutomaticChecks</key>
+<true/>
+<key>SUScheduledCheckInterval</key>
+<integer>86400</integer>
+<key>SUAutomaticallyUpdate</key>
+<false/>
+
+<key>PolarOrganizationID</key>
+<string></string>
+<key>PolarCheckoutURL</key>
+<string></string>
+<key>PolarPortalURL</key>
+<string></string>
+<key>PolarAcceptedBenefitIDs</key>
+<string></string>
+<key>PolarEnvironment</key>
+<string>production</string>
